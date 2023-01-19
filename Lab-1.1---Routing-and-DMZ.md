@@ -1,6 +1,46 @@
+Lab 1.1 Routing and DMZ
+***
 Step 1: Logged into VCenter via HTML5 client. I made sure that I had the machines that I was expecting. I opened the settings for rw01, and made sure the Network Adapter 1 = SEC350-WAN. I powered on the machine, opened the terminal and began configurations: 
-Secure your champuser default account by changing the password:'passwd'
-Add a new sudo user called yourname: 'sudo adduser jacob'
-Set your hostname: 'sudo hostnamectl set-hostname rw01-jacob'
-Make sure you have a static ip that matches the one in the IP assignments spreadsheet: ''
-
+***
+* Secure your champuser default account by changing the password:'passwd' 
+* Add a new sudo user called yourname: 'sudo adduser jacob' 
+* Set your hostname: 'sudo hostnamectl set-hostname rw01-jacob' 
+* Make sure you have a static ip that matches the one in the IP assignments spreadsheet: 'ip a'
+* I did not have an  IP so I had to assign one with nmtui: 'nmtui' I assigned the IP address in the nmtui wizard. At first it did not work, I checked the settings again and noticed I had forgot a subnet mask. I added /24 (CIDR Mask). I also changed the IPv4 mode from 'Automatic' to 'manual'
+![image](https://user-images.githubusercontent.com/71035380/213498751-ed4ce480-5708-4575-b16c-a4100810de71.png)
+***
+Step 2: Configuring basic routing on fw01
+* Adjusted network adapters in the machines settings to meet lab criteria. Network Adapter 1: SEC350-01-WAN. Network Adapter 2: SEC350-01-DMZ-Jacob
+Network Adapter 3: SEC350-01-LAN-Jacob
+* Powered machine on - began to set hostname: 
+- (Pulled from Lab 1.1): "VyOS configuration is very similar to Cisco.  Changes are made to the running configuration by entering “configure” mode.  These changes are applied to the running configuration via “commit”.  The changes persist after reload only if you “save” them.  You leave configuration mode via the “exit” command." 
+- Interface Assignment: 
+- Check interfaces with: 'show interfaces'
+- If wanting to delete interfaces run: 'delete interfaces ethernet eth{} address dhcp'
+- I then set descriptions for each interface before assigning IP's: 'configure set interfaces ethernet eth0 description [description to be set]'
+- followed by 'commit' 'save' 'exit'
+- I then added IP's to each individual interface with the following command: 'set interfaces ethernet ethX address IPADDRESS/MASK'
+- I then set the default gateway/dns server to the SEC350-Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save. 
+- I pinged google which was successful, moving onto next part in lab. 
+***
+Step 3: Configuring web01
+- First I set the changed the password for the root account by running: 'passwd' 
+- Then I changed the hostname by running: 'hostnamectl set-hostname web01-jacob'
+- I then added my own sudo account by running: 'adduser jacob' - 'passwd jacob' - 'usermod -aG wheel jacob' 
+- Then I logged into my new sudo account
+- I opened nmtui, and set the ip address to the assigned address. I set the broadcast and then my DNS server address to: 172.16.50.2
+- Checked if I could ping the fw01 DMZ interface address. I could so I kept going. 
+*** 
+Step 4: Configuring fw01 for NAT and DNS forwarding on fw01: 
+- 'configure'
+- 'set nat source rule 10 description "NAT FROM DMZ to WAN"'
+- 'set nat source rule 10 outbound-interface eth0'
+- 'set nat source rule 10 source address 172.16.50.0/29'
+- 'set nat source rule 10 translation address masquerade'
+- 'commit'
+- 'save'
+- Verified configuration with: 'show nat source rule 10'
+- Then I pinged 8.8.8.8, 100% completion rate, tried by hostname but failed
+***
+Step 5: Configuring fw01 for DNS forwarding
+- start here.
