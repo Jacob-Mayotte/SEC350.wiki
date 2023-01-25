@@ -74,5 +74,11 @@ Step 6: Configuring httpd on web01:
 - I need to set a static route on rw01 to be able to navigate to the apache test page:
 - To do this I went to rw01 VM and selected network connections, pressed, 'edit connections', and press the` 'IPv4 Settings' tab. Then I pressed the 'routes' button. I added the route: 
 ![image](https://user-images.githubusercontent.com/71035380/214704946-567e787b-6fbe-4784-aa29-ab60b4762282.png)
-
- 
+- To check if the settings applied I navigated to the test page: 172.16.50.3
+- I have a successful connection meaning configurations applied
+*** 
+Step 7: Configuring rsyslog services on log01
+- First on log01 install rsyslog: 'sudo yum install rsyslog' 
+- Now I need to open up the correct ports so I ran: 
+- firewall-cmd --permanent --add-port=514/udp
+- firewall-cmd --permanent --add-port=514/tcp
