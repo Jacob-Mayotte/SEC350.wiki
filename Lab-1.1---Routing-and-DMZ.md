@@ -55,7 +55,7 @@ Step 6: Configuring log01 VM:
 - The first step is to reset the root password with the command: 'passwd'
 - I then ran, 'adduser jacob' // adding a new user named jacob
 - I ran 'sudo passwd jacob' // change password for new user
-- I then navigated to the sudoers file, 'visudo' from root 
+- I then navigated to the sudoers (/etc/sudoers) file, 'visudo' from root 
 - Added the following to the file: 
 ![image](https://user-images.githubusercontent.com/71035380/214694160-354a7dc7-2639-4d03-8d5d-e5c1278e2e8b.png)
 
@@ -66,3 +66,13 @@ Step 6: Configuring log01 VM:
 - Important: Set the broadcast address to the DMZ zone address. For me, it was 172.16.50.2
 - I set my new hostname via the wizard as well
 - Then I pinged google.com and received all packets as expected.
+*** 
+Step 6: Configuring httpd on web01: 
+- To install httpd: 'sudo yum install httpd'
+- Then start the service with: 'sudo systemctl start httpd'
+- Check status: 'sudo systemctl restart httpd'
+- I need to set a static route on rw01 to be able to navigate to the apache test page:
+- To do this I went to rw01 VM and selected network connections, pressed, 'edit connections', and press the` 'IPv4 Settings' tab. Then I pressed the 'routes' button. I added the route: 
+![image](https://user-images.githubusercontent.com/71035380/214704946-567e787b-6fbe-4784-aa29-ab60b4762282.png)
+
+ 
