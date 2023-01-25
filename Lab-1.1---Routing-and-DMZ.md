@@ -43,4 +43,13 @@ Step 4: Configuring fw01 for NAT and DNS forwarding on fw01:
 - Then I pinged 8.8.8.8, 100% completion rate, tried by hostname but failed
 ***
 Step 5: Configuring fw01 for DNS forwarding
-- start here.
+- Tell fw01 to forward DNS requests from the DMZ interface: 
+- 'set service dns forwarding listen-address 172.16.50.2'
+- 'set service dns forwarding allow-from 172.16.50.0/29'
+- 'set service dns forwarding system'
+- 'commit' 
+- 'save'
+- Once finished we should be able to navigate to web01 and ping google.com without dropping any packets
+*** 
+Step 6: Configuring log01 VM:
+- 
