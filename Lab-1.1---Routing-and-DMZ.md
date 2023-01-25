@@ -52,4 +52,14 @@ Step 5: Configuring fw01 for DNS forwarding
 - Once finished we should be able to navigate to web01 and ping google.com without dropping any packets
 *** 
 Step 6: Configuring log01 VM:
-- 
+- First step is to reset the root password with the command: 'passwd'
+- I then ran, 'adduser jacob' // adding a new user named jacob
+- I ran 'sudo passwd jacob' // change password for new user
+- I then navigated to the sudoers file, 'visudo' from root 
+- Added the following to the file: 
+![image](https://user-images.githubusercontent.com/71035380/214694160-354a7dc7-2639-4d03-8d5d-e5c1278e2e8b.png)
+
+- Now i can verify if jacob is in the sudoers group by switching to that account and running 'sudo ls /root'
+- If it worked I should be able to see the files in the directory /root
+
+- Once completed I entered the nmtui interface and configured the IP address
