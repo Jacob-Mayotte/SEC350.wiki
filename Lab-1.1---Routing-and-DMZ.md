@@ -82,3 +82,8 @@ Step 7: Configuring rsyslog services on log01
 - Now I need to open up the correct ports so I ran: 
 - firewall-cmd --permanent --add-port=514/udp
 - firewall-cmd --permanent --add-port=514/tcp
+- Check to see if the ports are listening with: 'netstat -tupan | grep 514'
+- Now navigate to web01 and install rsyslog here as well: 
+- install rsyslog: 'sudo yum install rsyslog' 
+- I then made a new file with: 'sudo vi /etc/rsyslog.d/sec350.conf'
+- Added the following line: 'user.notice @172.16.50.5'
