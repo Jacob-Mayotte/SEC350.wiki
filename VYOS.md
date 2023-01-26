@@ -2,7 +2,7 @@ This page is for VYOS commands.
 ## Key Notes: 
 - Workflow to apply settings: Configure, [command], commit, save, exit
 - (Pulled from Lab 1.1): "VyOS configuration is very similar to Cisco. Changes are made to the running configuration by entering “configure” mode. These changes are applied to the running configuration via “commit”. The changes persist after reload only if you “save” them. You leave configuration mode via the “exit” command."
-- 
+- Ever in doubt - restart machine
 ## Initial Setup (Physical): 
 - We must add 2 adapters to our VM image since 3 Adapters are needed. To do this we can select edit settings on the machine and press 'Add New Device' to select 'network adapter'. Do this twice, one adapter for DMZ network, one for WAN, and use the preexisting one for LAN. 
 - Adjusted network adapters in the machine's settings to meet lab criteria. Network Adapter 1: SEC350-01-WAN. Network Adapter 2: SEC350-01-DMZ-Jacob Network Adapter 3: SEC350-01-LAN-Jacob
