@@ -14,19 +14,21 @@ This page is for VYOS commands.
 - If wanting to delete interfaces run: 'delete interfaces ethernet eth{} address dhcp'
 - I then set descriptions for each interface before assigning IP's: 'configure set interfaces ethernet eth0 description [description to be set]'
 - followed by 'commit' 'save' 'exit'
-- I then added IP's to each individual interface with the following command: 'set interfaces ethernet ethX address IPADDRESS/MASK'I then set the default gateway/dns server to the SEC350-Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save.
+- I then added IP's to each individual interface with the following command: 'set interfaces ethernet ethX address IPADDRESS/MASK'
+- I then set the default gateway/dns server to the SEC350-Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save.
 ## NAT + DNS Forwarding: 
 Step 4: Configuring fw01 for NAT and DNS forwarding on fw01:
 
--'configure'
--'set nat source rule 10 description "NAT FROM DMZ to WAN"'
--'set nat source rule 10 outbound-interface eth0'
--'set nat source rule 10 source address 172.16.50.0/29'
--'set nat source rule 10 translation address masquerade'
--'commit'
--'save'
--Verified configuration with: 'show nat source rule 10'
--Then I pinged 8.8.8.8, 100% completion rate, tried by hostname but failed
+- 'configure'
+- 'set nat source rule 10 description "NAT FROM DMZ to WAN"'
+- 'set nat source rule 10 outbound-interface eth0'
+- 'set nat source rule 10 source address 172.16.50.0/29'
+- 'set nat source rule 10 translation address masquerade'
+- 'commit'
+- 'save'
+- Verified configuration with: 'show nat source rule 10'
+- Then I pinged 8.8.8.8, 100% completion rate, tried by hostname but failed
+
 Step 5: Configuring fw01 for DNS forwarding
 
 - Tell fw01 to forward DNS requests from the DMZ interface:
