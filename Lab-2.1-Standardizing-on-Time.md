@@ -10,6 +10,7 @@ Page for time settings for various operating system logs:
 - On RW01 run: 'date' to receive the date
 - Next run the command that will send a test log: 'logger-t test whattimeisit'
 - After run: 'sudo cat /var/log/syslog | grep whattimeisit' the response from the console should consist of logs with an extended timestamp. For example: 
+
 ![image](https://user-images.githubusercontent.com/71035380/214893163-386b44a0-0308-4dfa-858a-5add82861973.png)
 
 ### Rocky Linux:
