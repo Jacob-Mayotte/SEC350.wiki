@@ -87,3 +87,10 @@ Step 7: Configuring rsyslog services on log01
 - install rsyslog: 'sudo yum install rsyslog' 
 - I then made a new file with: 'sudo vi /etc/rsyslog.d/sec350.conf'
 - Added the following line: 'user.notice @172.16.50.5'
+- I restarted both machines (web01 & Log01)
+- First on Log01 set up the local logger utility: 'logger -t test TESTFROMWEB01TOLOG01'
+- Then I ran from Web01: 'logger -t test TESTFROMWEB01TOLOG01' (after restarting rsyslog services)
+- I was able to see the test in the logs on log01 with: 'sudo tail /var/log/messages'
+*** 
+Step 8: SSH
+- Simply ran ssh command with: ssh@[IP to SSH to]
