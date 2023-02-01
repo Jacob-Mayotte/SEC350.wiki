@@ -9,6 +9,8 @@
 - Added a new user with the following commands: 
 - `sudo adduser jacob`// creates user jacob
 - `sudo usermod -aG sudo jacob` // adds jacob to sudo group
+- Set a new hostname with: 'sudo hostnamectl set-hostname mgmt01-jacob'
+- I restarted the machine and made sure changes applied
 *** 
 ## NAT Source Rules for MGMT01: 
 - Navigated to fw01 
@@ -18,7 +20,7 @@
 - `set nat source rule 20 source address 172.16.150.0/24`
 - `set nat source rule 20 translation address masquerade`
 - `commit`
-- `save'
+- `save`
 *** 
 ## DNS Forwarding entry: 
 - Still on fw01
@@ -28,3 +30,5 @@
 - `set service dns forwarding system`
 - `commit`
 - `save`
+***
+## 
