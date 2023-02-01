@@ -31,4 +31,19 @@
 - `commit`
 - `save`
 ***
-## 
+## Next I needed to install Chrome Remote Desktop: 
+- Followed the tutorial provided:
+[Tutorial](https://drive.google.com/file/d/1PtIapEh_NQN79-nPWrBeVWiTEv5u3tuQ/view?usp=sharing)
+- Once configured, I returned to my host machine and opened the remote chrome desktop extension. I then was able to open mgmt01, and ssh into log01. 
+- To ssh I ran `ssh jacob@172.16.50.5`
+*** 
+## SSH-Key-Based-Authentication Configuration
+- I configured ssh key-based authentication from mgmt01 to log01. I used [Setup-ssh-keys] (https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04)
+- On Log01 (The machine I want to ssh into), I ran, `ssh-keygen` // this will create both public and private rsa key pairs.
+- For passwordless log in, make sure to not enter any passphrase. 
+- I then ran, `ssh-copy-id jacob@172.16.150.10` // this copies the appropriate key to mgmt01-jacob
+- I exited log01-jacob and navigated to mgmt01-jacob. 
+- From mgmt01 I ran,  `ssh-keygen` // once again created keys this time for mgmt01
+- Then I copied the mgmt01 keys to log01 with: `ssh-copy-id jacob@172.16.50.5`
+- I responded to the prompts, mainly pressing enter, once finished I just simply ssh'd into log01 from mgmt01 without a password. 
+
