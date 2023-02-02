@@ -9,3 +9,5 @@
 - Creating a named admin user: Search on windows, 'lusrmgr.msc', then select users, right-click, and create a new user. Fill out the fields needed, then add the new user to the group, 'administrators.' 
 - I switched accounts to my new named user and did the ping, hostname and whoami cmd
 - I then tried to navigate (from wks01) to my DMZ based webserver hosted by web01. I could not connect, so I went to web01-jacob and checked to see if httpd was running. It was not so I restarted the service, which allowed me to connect to the webserver from wks01 google.  
+
+## 
