@@ -60,7 +60,7 @@
 - Then I switched to the rsyslog directory with: `cd /etc/rsyslog.d/` 
 - Then I ran a wget for the file from that directory.  The command: `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
 - The file was downloaded. FROM THE LAB DIRECTLY: "This configuration file will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”. (Paden)"
-- I restarted log01 to ensure changes were applied, then ran the logging test. 
+- I restarted log01 to ensure changes were applied, then ran the logging test. Logging test was defined in lab.
 - Logs will now look like: 
 
 ![image](https://user-images.githubusercontent.com/71035380/216200596-b792bbc7-5d93-4000-9114-92377a53a087.png)
@@ -70,3 +70,12 @@
 - Via RCD, I ssh'd into web01-jacob. I ran: `sudo vi /etc/rsyslog.d/sec350.conf`
 - I added 'authpriv.* @172.16.50.5', the ending file looked like this: 
 ![image](https://user-images.githubusercontent.com/71035380/216201886-af8827e5-1746-40fa-80c6-2021b49b39b4.png)
+- After making these changes, I made sure to restart the rsyslog service on web01: `sudo systemctl restart rsyslog.service`
+
+*** 
+## rw01->ssh->web01
+![image](https://user-images.githubusercontent.com/71035380/216205053-0ed91342-4617-4608-9122-e315dd4d0756.png)
+
+*** 
+## fw01: Logging Authorization Events
+- 
