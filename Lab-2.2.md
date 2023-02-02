@@ -65,3 +65,8 @@
 
 ![image](https://user-images.githubusercontent.com/71035380/216200596-b792bbc7-5d93-4000-9114-92377a53a087.png)
 
+***
+## web01: Logging Authorization Events 
+- Via RCD, I ssh'd into web01-jacob. I ran: `sudo vi /etc/rsyslog.d/sec350.conf`
+- I added 'authpriv.* @172.16.50.5', the ending file looked like this: 
+![image](https://user-images.githubusercontent.com/71035380/216201886-af8827e5-1746-40fa-80c6-2021b49b39b4.png)
