@@ -12,8 +12,8 @@ Step 1: Logged into VCenter via HTML5 client. I made sure that I had the machine
 Step 2: Configuring basic routing on fw01
 * Adjusted network adapters in the machines settings to meet lab criteria. Network Adapter 1: SEC350-01-WAN. Network Adapter 2: SEC350-01-DMZ-Jacob
 Network Adapter 3: SEC350-01-LAN-Jacob
-* Powered machine on - began to set hostname: 
 - (Pulled from Lab 1.1): "VyOS configuration is very similar to Cisco.  Changes are made to the running configuration by entering “configure” mode.  These changes are applied to the running configuration via “commit”.  The changes persist after reload only if you “save” them.  You leave configuration mode via the “exit” command." 
+* Powered machine on - began to set hostname: set system host-name [new_hostname_to_be_set]"
 - Interface Assignment: 
 - Check interfaces with: 'show interfaces'
 - If wanting to delete interfaces run: 'delete interfaces ethernet eth{} address dhcp'
