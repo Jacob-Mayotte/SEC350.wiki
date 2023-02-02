@@ -95,3 +95,10 @@
 
 - I set the new password with: `set system login [username] root authentication plaintext-password [password to be set]`
 - Followed by a commit, and save. I logged out and logged back in with my new password to ensure that the changes were applied. 
+
+*** 
+## Key takeaways: 
+- If we make changes to a service make sure to restart the service. 
+- At first, I was stuck on the NAT Source Rules and DNS forwarding. I was confused on which addresses I needed to use. To workaround this though I looked at my technical drawing which made me realize what addresses needed to be added to the firewall. 
+- Chrome remote desktop is very useful. 
+- The root user on vyos is not named: root. Instead it is vyos. Stop trying to log in with root jacob. 
