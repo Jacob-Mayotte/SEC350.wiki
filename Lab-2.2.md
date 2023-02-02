@@ -71,7 +71,7 @@
 - I added 'authpriv.* @172.16.50.5', and the ending file looked like this: 
 ![image](https://user-images.githubusercontent.com/71035380/216201886-af8827e5-1746-40fa-80c6-2021b49b39b4.png)
 - After making these changes, I made sure to restart the rsyslog service on web01: `sudo systemctl restart rsyslog.service`
-
+- This was done so that authentication events are forwarded to our log server (log01-jacob).  
 *** 
 ## rw01->ssh->web01
 ![image](https://user-images.githubusercontent.com/71035380/216205053-0ed91342-4617-4608-9122-e315dd4d0756.png)
@@ -80,7 +80,16 @@
 ## fw01: Logging Authorization Events
 - Changed password. Documentation is included: [how-to-change-vyos-root-users-password](https://github.com/Jacob-Mayotte/SEC350/wiki/Lab-2.2#how-to-change-vyos-root-users-password)
 - Once the password was changed I ssh'd into fw01 via mgmt01 RCD: `ssh vyos@10.0.17.116` with my new password!
-- 
+- In config mode I ran: `set system syslog host 172.16.50.5 facility authpriv level info` / sets the logs database for fw01 on log01, specifies authprivlogs 
+- Then, commit and save. 
+- Once changed were made I exited out of vyos until completely logged out. I then ssh'd into the fw01-jacob box and purposefully failed logins by altering the username in the ssh command. 
+- Then I navigated to log01, and ran, `tree .` // provides a hierarchical perspective on files 
+- I was able to see the many different logs from different machines that log01 was housing from this perspective: 
+
+![image](https://user-images.githubusercontent.com/71035380/216211070-37cfaee5-7688-4d80-bfe3-2b55fc821265.png)
+
+- If I want to see the logs I just have to run a cat command to view the logs.
+
 ## How to change vyos' root users password:
 - First thing I did was changed the fw01-jacob root password. I learned how to do this with [Change VYOS Password](https://support.vyos.io/en/kb/articles/set-change-the-password-of-a-user)
 
