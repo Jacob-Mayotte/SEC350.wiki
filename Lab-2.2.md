@@ -59,3 +59,9 @@
 - Once on log01 I ran: `sudo -i` //elevate permissions
 - Then I switched to the rsyslog directory with: `cd /etc/rsyslog.d/` 
 - Then I ran a wget for the file from that directory.  The command: `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
+- The file was downloaded. FROM THE LAB DIRECTLY: "This configuration file will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”. (Paden)"
+- I restarted log01 to ensure changes were applied, then ran the logging test. 
+- Logs will now look like: 
+
+![image](https://user-images.githubusercontent.com/71035380/216200596-b792bbc7-5d93-4000-9114-92377a53a087.png)
+
