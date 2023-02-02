@@ -78,7 +78,9 @@
 
 *** 
 ## fw01: Logging Authorization Events
-- Changed password. Documentation is included: 
+- Changed password. Documentation is included: [how-to-change-vyos-root-users-password](https://github.com/Jacob-Mayotte/SEC350/wiki/Lab-2.2#how-to-change-vyos-root-users-password)
+- Once the password was changed I ssh'd into fw01 via mgmt01 RCD: `ssh vyos@10.0.17.116` with my new password!
+- 
 ## How to change vyos' root users password:
 - First thing I did was changed the fw01-jacob root password. I learned how to do this with [Change VYOS Password](https://support.vyos.io/en/kb/articles/set-change-the-password-of-a-user)
 
