@@ -68,7 +68,7 @@
 ***
 ## web01: Logging Authorization Events 
 - Via RCD, I ssh'd into web01-jacob. I ran: `sudo vi /etc/rsyslog.d/sec350.conf`
-- I added 'authpriv.* @172.16.50.5', the ending file looked like this: 
+- I added 'authpriv.* @172.16.50.5', and the ending file looked like this: 
 ![image](https://user-images.githubusercontent.com/71035380/216201886-af8827e5-1746-40fa-80c6-2021b49b39b4.png)
 - After making these changes, I made sure to restart the rsyslog service on web01: `sudo systemctl restart rsyslog.service`
 
@@ -78,4 +78,9 @@
 
 *** 
 ## fw01: Logging Authorization Events
-- 
+- Changed password. Documentation is included: 
+## How to change vyos' root users password:
+- First thing I did was changed the fw01-jacob root password. I learned how to do this with [Change VYOS Password](https://support.vyos.io/en/kb/articles/set-change-the-password-of-a-user)
+
+- I set the new password with: `set system login [username] root authentication plaintext-password [password to be set]`
+- Followed by a commit, and save. I logged out and logged back in with my new password to ensure that the changes were applied. 
