@@ -1,4 +1,4 @@
-## MGMT01 Config
+## mgmt01 Config
 ***
 - Put the network adapter on my lan via edit settings for the machine
 - To assign an IP I used nmtui, my final conf: 
@@ -39,11 +39,23 @@
 *** 
 ## SSH-Key-Based-Authentication Configuration
 - I configured ssh key-based authentication from mgmt01 to log01. I used [Setup-ssh-keys] (https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04)
-- On Log01 (The machine I want to ssh into), I ran, `ssh-keygen` // this will create both public and private rsa key pairs.
-- For passwordless log in, make sure to not enter any passphrase. 
+- On Log01 (The machine I want to ssh into), I ran, `ssh-keygen` // this will create a public and private rsa key pair.
+- For passwordless login, make sure to not enter any passphrase. 
 - I then ran, `ssh-copy-id jacob@172.16.150.10` // this copies the appropriate key to mgmt01-jacob
 - I exited log01-jacob and navigated to mgmt01-jacob. 
 - From mgmt01 I ran,  `ssh-keygen` // once again created keys this time for mgmt01
 - Then I copied the mgmt01 keys to log01 with: `ssh-copy-id jacob@172.16.50.5`
-- I responded to the prompts, mainly pressing enter, once finished I just simply ssh'd into log01 from mgmt01 without a password. 
+- I responded to the prompts, mainly by pressing enter, once finished I just simply ssh'd into log01 from mgmt01 without a password. 
+*** 
+## log01: Log Organization
+- First I went back to the rsyslog conf file with: `sudo vi /etc/rsyslog.conf`
+- I re-commented the following lines (The lines that are highlighted blue), then saved the file: 
 
+![image](https://user-images.githubusercontent.com/71035380/216196785-9e39041c-1a14-45b6-a051-a31bcadeb4e5.png)
+
+- Custom rsyslog drop in file with the following link: [LinkToFile](https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf)
+- Since RCD was configured, I ssh'd into log01 from mgmt01 via rcd
+- I ran: `sudo yum install wget` // installs the wget tool
+- Once on log01 I ran: `sudo -i` //elevate permissions
+- Then I switched to the rsyslog directory with: `cd /etc/rsyslog.d/` 
+- Then I ran a wget for the file from that directory.  The command: `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
