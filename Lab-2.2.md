@@ -93,7 +93,7 @@
 ## How to change vyos' root users password:
 - First thing I did was changed the fw01-jacob root password. I learned how to do this with [Change VYOS Password](https://support.vyos.io/en/kb/articles/set-change-the-password-of-a-user)
 
-- I set the new password with: `set system login [username] root authentication plaintext-password [password to be set]`
+- I set the new password with: `set system login user [username] authentication plaintext-password [password_to_be_set]`
 - Followed by a commit, and save. I logged out and logged back in with my new password to ensure that the changes were applied. 
 
 *** 
