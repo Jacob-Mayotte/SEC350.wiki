@@ -10,7 +10,7 @@
 - I switched accounts to my new named user and did the ping, hostname and whoami cmd
 - I then tried to navigate (from wks01) to my DMZ based webserver hosted by web01. I could not connect, so I went to web01-jacob and checked to see if httpd was running. It was not so I restarted the service, which allowed me to connect to the webserver from wks01 google.  
 - I repeated the steps above for mgmt02 since it is a windows based OS vm as well. I changed the different field names and values so they were true to mgmt02. But I used the same process defined above for wks01-jacob. 
-
+***
 ## Configure fw-mgmt02-jacob 
 - Set ethernet interfaces:
 - `set interface ethernet eth0 description SEC350-LAN`
@@ -48,3 +48,12 @@
 - 'commit'
 - 'save'
 - Once finished we should be able to navigate to web01 and ping google.com without dropping any packets
+
+*** 
+## Configuring Wazuh
+- Placed on mgmt network adapter
+- `passwd` // changes default pw for admin 
+- `sudo adduser jacob` // add user jacob
+- `sudo usermod -aG sudo jacob` // adds jacob to sudo group 
+- `sudo hostnamectl set-hostname rw01-jacob` // set hostname
+- `` //
