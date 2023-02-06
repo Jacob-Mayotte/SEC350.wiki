@@ -4,6 +4,7 @@ Step 1: Logged into VCenter via HTML5 client. I made sure that I had the machine
 ***
 * Secure your champuser default account by changing the password:'passwd' 
 * Add a new sudo user called yourname: 'sudo adduser jacob' 
+* Add user to sudo group: sudo usermod -aG sudo jacob
 * Set your hostname: 'sudo hostnamectl set-hostname rw01-jacob' 
 * Make sure you have a static ip that matches the one in the IP assignments spreadsheet: 'ip a'
 * I did not have an  IP so I had to assign one with nmtui: 'nmtui' I assigned the IP address in the nmtui wizard. At first it did not work, I checked the settings again and noticed I had forgot a subnet mask. I added /24 (CIDR Mask). I also changed the IPv4 mode from 'Automatic' to 'manual'
