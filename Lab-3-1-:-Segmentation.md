@@ -68,8 +68,8 @@
 - On web01 I navigated to rsyslog conf file: `sudo vim /etc/rsyslog.d/sec350.conf`
 - I commented out the line in the screenshot below: 
 ![image](https://user-images.githubusercontent.com/71035380/217350818-3f7c48f6-23df-4bfd-a0e0-b3ad60abd5de.png)
-- Then I restarted the machine
+- SAved the changes, Then I restarted the machine
 - on fw01 I navigated to: `sudo vi /etc/rsyslog.d/vyos-rsyslog.conf`
 - I commented out the following line: 
 ![image](https://user-images.githubusercontent.com/71035380/217350276-76d4bc51-9680-4cfe-a9f7-7365d6905915.png)
-- Then I restarted the machine
+- Commit, save - then I restarted the machine
