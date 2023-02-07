@@ -58,3 +58,6 @@
 - `sudo hostnamectl set-hostname rw01-jacob` // set hostname
 - `sudo vim /etc/netplan/00-installer-config.yaml .` //file path to netplan configuration files
 - Very carefully I edited this netplan config file, the final product: 
+
+![image](https://user-images.githubusercontent.com/71035380/217116286-677a7a33-a012-4a23-addd-f8753ddf47ce.png)
+
