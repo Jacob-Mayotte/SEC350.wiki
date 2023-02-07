@@ -74,3 +74,14 @@
 - I commented out the following line: 
 ![image](https://user-images.githubusercontent.com/71035380/217350276-76d4bc51-9680-4cfe-a9f7-7365d6905915.png)
 - Commit, save - then I restarted the machine
+***
+## fw-mgmt & fw01 configurations at this point: 
+- For this deliverable I ssh'd from mgmt01 into both vyos firewalls
+- Once in I ran: `show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"`
+- fw01-jacob configs: 
+
+![image](https://user-images.githubusercontent.com/71035380/217356472-38eab117-7bcf-4f5a-b528-72b73a0c1d58.png)
+
+- fw-mgmt-jacob configs: 
+
+![image](https://user-images.githubusercontent.com/71035380/217356352-3978f848-9b48-45b5-9d89-2afaf4a4d9b3.png)
