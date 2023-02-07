@@ -56,4 +56,5 @@
 - `sudo adduser jacob` // add user jacob
 - `sudo usermod -aG sudo jacob` // adds jacob to sudo group 
 - `sudo hostnamectl set-hostname rw01-jacob` // set hostname
-- `` //
+- `sudo vim /etc/netplan/00-installer-config.yaml .` //file path to netplan configuration files
+- 
