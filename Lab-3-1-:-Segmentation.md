@@ -61,3 +61,7 @@
 
 ![image](https://user-images.githubusercontent.com/71035380/217116286-677a7a33-a012-4a23-addd-f8753ddf47ce.png)
 
+- After configuring this I ran the following command to ensure these settings applied: `sudo netplan apply`
+- I rebooted the box and ensured connectivity by pinging google then curling by web server 
+*** 
+## 
