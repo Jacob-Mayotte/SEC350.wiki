@@ -64,4 +64,6 @@
 - After configuring this I ran the following command to ensure these settings applied: `sudo netplan apply`
 - I rebooted the box and ensured connectivity by pinging google then curling by web server 
 *** 
-## 
+## Update client logging configurations
+- On web01 I updated, 
+- on fw01
