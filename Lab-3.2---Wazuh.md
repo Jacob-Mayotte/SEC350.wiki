@@ -49,4 +49,5 @@
 ![image](https://user-images.githubusercontent.com/71035380/217703572-6a7ab4ee-4dda-464b-9bbb-86af09d154c7.png)
 
 
-- 
+- Wazuh Documentation: 
+- https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html 
