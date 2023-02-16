@@ -31,9 +31,8 @@ Example config:
 ***
 ## Firewall Rule Creation:
 Default rules:
-- `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'`
-- `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log`
-
+- `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'`  // sets the firewall to drop everything
+- `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log` // enables logging if the firewall rules are violated
 We will reserve rule 1 for two conditions.  The first is to allow established connections back out again, the second would be to have an open rule where all connections are allowed:
 - `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'`
 - `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'`
@@ -46,8 +45,19 @@ Making a new rule:
 - `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 protocol 'tcp'`
 ***
 ## Debugging Firewall Blocks:
+Once logging is configured on the firewall we will be able to view the FW logs. This will be helpful in troubleshooting/debugging
+- `tail -f /var/log/messages`
+- `cat /var/log/messages|grep 1515 | head -1` // Used this cmd in the lab. Note the usage of grep/|
 *** 
 ## Vyos Configurations: 
+Ensure that you are on the correct firewall making the appropriate configs. 
+
+FW01: 
+
 ***
-## Resources: 
+## Resources / Helpful Commands: 
 - [Firewall Commands](https://docs.vyos.io/en/equuleus/configuration/firewall/index.html)
+- Always, **ALWAYS**, _ALWAYS_ `commit` then `save` after changes are made on vyos.
+- `show firewall name {network}` // for network use names like: LAN-to-MGMT
+- `show zone` // Will show all of the zones and the configurations that are applied to them. 
+
