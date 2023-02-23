@@ -8,7 +8,7 @@
 
 
 ***
-## Port Forward Configuration: 
+## Port Forwarding Configuration: 
 - From mgmt01-jacob ssh into fw01-jacob. 
 - I ran the following commands to set the NAT destination rule: 
 - `set nat destination rule 10 destination port 80` 
@@ -18,7 +18,10 @@
 - `set nat destination rule 10 translation port 80`
 - `set nat destination rule 10 description HTTP->WEB01`
 ***
-##
+## Jump Machine Config: 
+- Set machines network adapter to: 'DMZ' (Edit settings --> Click, 'Network Adapter', select 'DMZ')
+- `sudo vim /etc/hostname` // Opens hostname conf file, changed to: `jump-jacob`
+-
 
 ***
 ##
