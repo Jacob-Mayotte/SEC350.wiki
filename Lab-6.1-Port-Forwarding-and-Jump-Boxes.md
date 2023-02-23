@@ -24,12 +24,25 @@ Finished Config:
 Firewalls and SSH Configuration: 
 - `set service ssh listen-address 172.16.150.2` // This sets the ssh listen address to the LAN interface
 - `del service ssh listen-address 0.0.0.0` // deletes the listen-address that was set for all interfaces 
+- `show service` // will provide output of dns & ssh allow-from/listen-addresses
+
+![image](https://user-images.githubusercontent.com/71035380/220975435-afd233e3-27d2-412f-b266-3807f5fb3bf4.png)
+
 - `commit` & `save`
-- Ensure that Firewall LAN-to-DMZ has rule 20 (allows mgmt01 ability to ssh into any server on DMZ):
+- Ensure that Firewall LAN-to-DMZ has rule 20 (allows mgmt01 ability to ssh into any server on DMZ): `show firewall name LAN-to-DMZ`
 
 ![image](https://user-images.githubusercontent.com/71035380/220974393-dfbb0acc-99a5-4f65-9773-67c58b2a940b.png)
 
-- 
+Now in response to the part of the lab, "Port Forward TCP/22 -> Jump". On fw01 I configured rules to allow for WAN-to-Jump with the following cmds: 
+- `set nat destination rule 20 destination port 22`
+- `set nat destination rule 20 inbound-interface eth0`
+- `set nat destination rule 20 protocol tcp`
+- `set nat destination rule 20 translation address 172.16.50.4`
+- `set nat destination rule 20 translation port 22`
+- `set nat destination rule 20 description WAN->JUMP`
+Finished config: 
+
+![image](https://user-images.githubusercontent.com/71035380/220977346-6d272e80-0a05-4f10-9b16-fcefe4e5f6c6.png)
 
 ***
 ## Jump Machine Config: 
