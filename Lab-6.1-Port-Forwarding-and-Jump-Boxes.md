@@ -55,7 +55,7 @@ Final Configuration file:
 
 - `sudo netplan try` // will have machine apply new netplan configuration file. Make sure to reply to the output of this cmd.)
 - With Champuser run: `sudo passwd` // this changes default password of champuser
-- 
+- ``
 ***
 ## Key Generation on rw01
 - First I made a directory on rw01 to store the keys in:
