@@ -25,6 +25,11 @@ Firewalls and SSH Configuration:
 - `set service ssh listen-address 172.16.150.2` // This sets the ssh listen address to the LAN interface
 - `del service ssh listen-address 0.0.0.0` // deletes the listen-address that was set for all interfaces 
 - `commit` & `save`
+- Ensure that Firewall LAN-to-DMZ has rule 20 (allows mgmt01 ability to ssh into any server on DMZ):
+
+![image](https://user-images.githubusercontent.com/71035380/220974393-dfbb0acc-99a5-4f65-9773-67c58b2a940b.png)
+
+- 
 
 ***
 ## Jump Machine Config: 
