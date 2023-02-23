@@ -45,7 +45,7 @@ Finished config:
 ![image](https://user-images.githubusercontent.com/71035380/220977346-6d272e80-0a05-4f10-9b16-fcefe4e5f6c6.png)
 
 
-Lastly, we must edit the firewall rule WAN-to-DMZ to allow for rw01 --> Jump ssh connectivity.
+Last but not least, we must edit the firewall rule WAN-to-DMZ:
 - `set firewall name WAN-to-DMZ rule 20 action 'accept'`
 - `set firewall name WAN-to-DMZ rule 20 description 'Allow SSH from WAN to DMZ'`
 - `set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'`
@@ -63,7 +63,18 @@ Final Configuration file:
 
 - `sudo netplan try` // will have machine apply new netplan configuration file. Make sure to reply to the output of this cmd.)
 - With Champuser run: `sudo passwd` // this changes default password of champuser
-- ``
+Next I created a named user: 
+- `sudo adduser jacob` // makes user jacob
+- `sudo usermod -aG sudo jacob` // sets user jacob to sudo group
+- `sudo reboot` // reboot machine
+Once rebooted, I logged into Jacob & deleted champuser: 
+- `sudo deluser champuser`
+Then I created a jump user that I will be logging into with a key: 
+- `sudo useradd -mk /etc/skel -s /bin/bash -d /home/jacob-jump jacob-jump` // creates a new user account named "jacob-jump" with a home directory of /home/jacob-jump, a login shell of /bin/bash, and default configuration files copied from /etc/skel, as well as sudo priv's. 
+- `sudo -i` // elevate to root
+- `cd /home/jacob-jump` // move to specified directory
+- `mkdir .ssh` //makes the .ssh directory
+
 ***
 ## Key Generation on rw01
 - First I made a directory on rw01 to store the keys in:
