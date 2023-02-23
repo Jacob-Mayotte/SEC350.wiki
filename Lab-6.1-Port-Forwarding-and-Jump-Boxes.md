@@ -1,14 +1,22 @@
 ***
 ## Remove Static Route from RW01: 
 - `ip route` // returns the set default routes
-- `sudo ip del {Insert_IP_To_Deleted_Here}`
+- `sudo ip del {Insert_IP_To_Deleted_Here}` // command to delete a static route 
+- Image below shows commands in use: 
 
 ![image](https://user-images.githubusercontent.com/71035380/220955244-22fdc2af-6667-4e06-9165-e9ba13ae0e21.png)
 
 
 ***
-##
-
+## Port Forward Configuration: 
+- From mgmt01-jacob ssh into fw01-jacob. 
+- I ran the following commands to set the NAT destination rule: 
+- `set nat destination rule 10 destination port 80` 
+- `set nat destination rule 10 inbound-interface eth0`
+- `set nat destination rule 10 protocol tcp`
+- `set nat destination rule 10 translation address 172.16.50.3`
+- `set nat destination rule 10 translation port 80`
+- `set nat destination rule 10 description HTTP->WEB01`
 ***
 ##
 
