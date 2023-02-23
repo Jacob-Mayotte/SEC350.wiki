@@ -27,6 +27,7 @@ Final Configuration file:
 ![image](https://user-images.githubusercontent.com/71035380/220966380-b8df5fbb-35cf-428a-b602-3cc2be7ad6b0.png)
 
 - `sudo netplan try` // will have machine apply new netplan configuration file. Make sure to reply to the output of this cmd.)
+- With Champuser run: `sudo passwd` // this changes default password of champuser
 - 
 ***
 ##
