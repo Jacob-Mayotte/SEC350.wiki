@@ -86,8 +86,37 @@ Go through the output and respond to only where to store the keys, it should loo
 ![image](https://user-images.githubusercontent.com/71035380/220981749-045d5420-377b-41cc-88d8-20accaac562d.png)
 
 - Leave passphrase empty!
-- ``
-***
-##
+Once this step is completed, We can copy the public key from rwo1 to jump, done w/ the following: 
+- FROM MGMT:
+- `sftp jacob@10.0.17.16:/home/jacob/keys/jump-jacob.pub jump-jacob.pub` // initiates a secure file transfer protocol (SFTP) session from the local machine to rw01, transferring the public key for jump-jacob to mgmt01
+- `scp ./jump-jacob.pub jacob@172.16.50.4:` //initiates a secure copy (SCP) from the local machine to jump, transferring jump-jacob.pub (pub key) to jump
+Now from Jump itself: 
+- `sudo -i`
+- `cd /home/jacob`
+- `cat jump-jacob.pub > /home/jacob-jump/.ssh/authorized_keys`
+- `chown jacob-jump:jacob-jump -R /home/jacob-jump/.ssh/`
+Now from rw01 we should be able to ssh into jump w/ jacob-jump:
+- `cd keys` // from home directory, console prompt should look like this: 
 
+![image](https://user-images.githubusercontent.com/71035380/221022294-f569d7c3-5aa2-4dc9-a331-747b5272b040.png)
+
+Now SSH:
+- `ssh -i jump-jacob jacob-jump@10.0.17.116` // should be ssh'd into jump-jacob without having to enter a password. 
+***
+## Wazuh Agent Installation on Jump: 
+From MGMT01 do the following: 
+- `sudo snap install curl` // this will install the curl package
+- `curl -so wazuh-agent-4.3.10.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.10-1_amd64.deb` // Retrieves the wazuh agent package directly from Wazuh to MGMT
+- `ls` // just to ensure that wazuh-agent-4.3.10.deb was there
+- `scp wazuh-agent-4.3.10.deb jacob@172.16.50.4:` // initiates scp instance w/ jump transferring over wazuh-agent-4.3.10.deb
+- `ssh jacob@10.0.17.116` // ssh into jump from mgmt01
+From Jump:
+- `ls` // should see: 
+
+![image](https://user-images.githubusercontent.com/71035380/221024340-4b12784e-552c-4c2c-8674-36706e2e9b3d.png)
+
+- `sudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' dpkg -i ./wazuh-agent-4.3.10.deb` // grabbed directly from Wazuh Agents installation guide from the MGMT01 Wazuh dashboard connection, installs the agent onto Jump
+- `sudo systemctl daemon-reload`
+- `sudo systemctl enable wazuh-agent`
+- `sudo systemctl start wazuh-agent`
 ***
