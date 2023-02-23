@@ -57,8 +57,14 @@ Final Configuration file:
 - With Champuser run: `sudo passwd` // this changes default password of champuser
 - 
 ***
-##
+## Key Generation on rw01
+- First I made a directory on rw01 to store the keys in:
+- `cd /home/jacob`
+- `mkdir keys` // makes new directory named keys
+- `ssh-keygen -C "rw01 jump keys"` // This will generate a public/private key pair. 
+Go through the output and respond to only where to store the keys, it should look like this: 
 
+- ``
 ***
 ##
 
