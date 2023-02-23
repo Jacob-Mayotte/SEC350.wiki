@@ -44,6 +44,14 @@ Finished config:
 
 ![image](https://user-images.githubusercontent.com/71035380/220977346-6d272e80-0a05-4f10-9b16-fcefe4e5f6c6.png)
 
+
+Lastly, we must edit the firewall rule WAN-to-DMZ to allow for rw01 --> Jump ssh connectivity.
+- `set firewall name WAN-to-DMZ rule 20 action 'accept'`
+- `set firewall name WAN-to-DMZ rule 20 description 'Allow SSH from WAN to DMZ'`
+- `set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'`
+- `set firewall name WAN-to-DMZ rule 20 destination port 22`
+- `set firewall name WAN-to-DMZ rule 20 protocol 'tcp'`
+- `set firewall name WAN-to-DMZ rule 20 source address 10.0.17.0./24`
 ***
 ## Jump Machine Config: 
 - Set machines network adapter to: 'DMZ' (Edit settings --> Click, 'Network Adapter', select 'DMZ')
