@@ -10,7 +10,7 @@
 ***
 ## Port Forwarding Configuration: 
 - From mgmt01-jacob ssh into fw01-jacob. 
-- I ran the following commands to set the NAT destination rule: 
+I ran the following commands to set the NAT destination rule: 
 - `set nat destination rule 10 destination port 80` 
 - `set nat destination rule 10 inbound-interface eth0`
 - `set nat destination rule 10 protocol tcp`
@@ -20,9 +20,14 @@
 ***
 ## Jump Machine Config: 
 - Set machines network adapter to: 'DMZ' (Edit settings --> Click, 'Network Adapter', select 'DMZ')
-- `sudo vim /etc/hostname` // Opens hostname conf file, changed to: `jump-jacob`
--
+-`sudo vim /etc/hostname` // Opens hostname conf file, changed to: `jump-jacob`
+- `sudo vim /etc/netplan/00-installer-config.yaml` // Opens the netplan configuration file
+Final Configuration file: 
 
+![image](https://user-images.githubusercontent.com/71035380/220966380-b8df5fbb-35cf-428a-b602-3cc2be7ad6b0.png)
+
+- `sudo netplan try` // will have machine apply new netplan configuration file. Make sure to reply to the output of this cmd.)
+- 
 ***
 ##
 
