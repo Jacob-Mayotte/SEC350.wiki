@@ -64,6 +64,8 @@ Final Configuration file:
 - `ssh-keygen -C "rw01 jump keys"` // This will generate a public/private key pair. 
 Go through the output and respond to only where to store the keys, it should look like this: 
 
+![image](https://user-images.githubusercontent.com/71035380/220981749-045d5420-377b-41cc-88d8-20accaac562d.png)
+
 - ``
 ***
 ##
