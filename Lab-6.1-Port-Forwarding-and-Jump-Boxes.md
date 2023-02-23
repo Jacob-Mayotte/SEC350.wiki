@@ -17,6 +17,15 @@ I ran the following commands to set the NAT destination rule:
 - `set nat destination rule 10 translation address 172.16.50.3`
 - `set nat destination rule 10 translation port 80`
 - `set nat destination rule 10 description HTTP->WEB01`
+Finished Config: 
+
+![image](https://user-images.githubusercontent.com/71035380/220972570-da5aa74c-b143-41b2-bc66-f4d67d4b3957.png)
+
+Firewalls and SSH Configuration: 
+- `set service ssh listen-address 172.16.150.2` // This sets the ssh listen address to the LAN interface
+- `del service ssh listen-address 0.0.0.0` // deletes the listen-address that was set for all interfaces 
+- `commit` & `save`
+
 ***
 ## Jump Machine Config: 
 - Set machines network adapter to: 'DMZ' (Edit settings --> Click, 'Network Adapter', select 'DMZ')
