@@ -118,4 +118,18 @@ Resource for this part of test:
 https://ubuntu.com/tutorials/install-and-configure-nginx#3-creating-our-own-website 
 
 
+For Jump on LAN: 
+
+Took snapshot of Jump. Afterwards I placed the network adapter to LAN from DMZ. 
+I entered jumps netplan file: 
+-`sudo vim /etc/netplan/00-installer-config.yaml` 
+
+At first the conf file looked like this: 
+
+![image](https://user-images.githubusercontent.com/71035380/222493084-953373ef-adb6-4643-8135-c34dccacffb6.png)
+
+
+After changes: 
+
+![image](https://user-images.githubusercontent.com/71035380/222494216-4dcedd10-4b55-4349-b947-25c0ae858b9c.png)
 
