@@ -88,4 +88,20 @@ vyos@fw01-jacob:~$ ./config-commands.sh
 * set firewall name WAN-to-LAN rule 1 state established 'enable'
 
 
+Setting up NGinx Web Server: 
+- First step is to open up the firewall so we can install necessary packages: 
+
+Before Changes: 
+
+![image](https://user-images.githubusercontent.com/71035380/222485383-13759dff-904e-46d4-b728-d1867edf0fd7.png)
+
+After Changes: 
+
+![image](https://user-images.githubusercontent.com/71035380/222486082-89c52b3d-28b9-4592-83f5-c44ea72dd1b3.png)
+
+
+We also have to allow jump to reach out to the www. To do this we must edit DMZ-to-WAN firewall and include rule 999. We did this in the past for web01 but now we must do it for jump. 
+
+![image](https://user-images.githubusercontent.com/71035380/222487200-3b82af89-b581-4c87-84bf-fd0bdde3a864.png)
+
 
