@@ -134,3 +134,31 @@ After changes:
 ![image](https://user-images.githubusercontent.com/71035380/222494216-4dcedd10-4b55-4349-b947-25c0ae858b9c.png)
 
 - `sudo netplan try` // MAKE SURE TO RUN THIS AFTER CHANGING NETPLAN CONF FILE
+
+
+## Jump Machine / WKS01 DHCP Config: 
+This was the IP address configuration for wks01 before hand: 
+
+![image](https://user-images.githubusercontent.com/71035380/222504135-4860d5ce-0088-47e9-ae19-72248f20e07c.png)
+
+To be able to obtain a ip through DHCP on weks01 we had to install a dhcp server onto jump. I placed jump onto the LAN adapter, from DMZ. Then  I followed this guide: https://www.linuxfordevices.com/tutorials/ubuntu/dhcp-server-on-ubuntu To install the server onto jump. 
+
+- `sudo apt install isc-dhcp-server` // install server to jump 
+- `sudo vim /etc/dhcp/dhcpd.conf`// This is the config file location for the dhcp server. I made the pool in  this file: 
+
+![image](https://user-images.githubusercontent.com/71035380/222506974-f732c1c5-5412-4280-adbd-0e4a7ada0913.png)
+
+
+- `sudo vim /etc/default/isc-dhcp-server` // This is where I binded the dhcp service to the interface: `ens160`: 
+
+![image](https://user-images.githubusercontent.com/71035380/222507083-2947295e-a8b8-41b3-9537-7095fedbf76b.png)
+
+Once the changes were made I had to restart the service with: 
+- `sudo systemctl restart isc-dhcp-server.service`
+- `sudo systemctl status isc-dhcp-server.service`
+
+Then I navigated to wks01 and ran: 
+- `ipconfig /release`
+- `ipconfig /renew`
+
+I was able to ping google.com then with an automatically obtained ipv4 address. 
