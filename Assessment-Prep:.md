@@ -104,4 +104,16 @@ We also have to allow jump to reach out to the www. To do this we must edit DMZ-
 
 ![image](https://user-images.githubusercontent.com/71035380/222487200-3b82af89-b581-4c87-84bf-fd0bdde3a864.png)
 
+See changes in address for rule 999^ 
+
+Even after altering the firewall rules, I could not install necessary packages/updates, so I ran: 
+- `sudo apt-get update` // installs needed update 
+- `sudo apt install nginx`// will install nginx 
+The downloads should finish now. I can now go to mgmt01 and navigate to jump's web page: 
+
+![image](https://user-images.githubusercontent.com/71035380/222490210-82f429ea-9de5-4458-8948-2afebb355e6a.png)
+
+
+
+
 
