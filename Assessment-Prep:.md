@@ -161,4 +161,5 @@ Then I navigated to wks01 and ran:
 - `ipconfig /release`
 - `ipconfig /renew`
 
-I was able to ping google.com then with an automatically obtained ipv4 address. 
+I was able to ping google.com then with an automatically obtained ipv4 address. Resource: 
+https://www.linuxfordevices.com/tutorials/ubuntu/dhcp-server-on-ubuntu 
