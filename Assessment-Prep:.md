@@ -133,3 +133,4 @@ After changes:
 
 ![image](https://user-images.githubusercontent.com/71035380/222494216-4dcedd10-4b55-4349-b947-25c0ae858b9c.png)
 
+- `sudo netplan try` // MAKE SURE TO RUN THIS AFTER CHANGING NETPLAN CONF FILE
