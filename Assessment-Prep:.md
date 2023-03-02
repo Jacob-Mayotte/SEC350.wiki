@@ -113,7 +113,9 @@ The downloads should finish now. I can now go to mgmt01 and navigate to jump's w
 
 ![image](https://user-images.githubusercontent.com/71035380/222490210-82f429ea-9de5-4458-8948-2afebb355e6a.png)
 
+Resource for this part of test: 
 
+https://ubuntu.com/tutorials/install-and-configure-nginx#3-creating-our-own-website 
 
 
 
