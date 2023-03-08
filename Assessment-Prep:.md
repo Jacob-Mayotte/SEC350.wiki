@@ -88,8 +88,8 @@ vyos@fw01-jacob:~$ ./config-commands.sh
 * set firewall name WAN-to-LAN rule 1 state established 'enable'
 
 
-Setting up NGinx Web Server: 
-- First step is to open up the firewall so we can install necessary packages: 
+## Setting up NGinx Web Server: 
+- The first step is to open up the firewall so we can install necessary packages: 
 
 Before Changes: 
 
@@ -100,7 +100,7 @@ After Changes:
 ![image](https://user-images.githubusercontent.com/71035380/222486082-89c52b3d-28b9-4592-83f5-c44ea72dd1b3.png)
 
 
-We also have to allow jump to reach out to the www. To do this we must edit DMZ-to-WAN firewall and include rule 999. We did this in the past for web01 but now we must do it for jump. 
+We also have to allow jump to reach out to the internet. To do this we must edit DMZ-to-WAN firewall and include rule 999. We did this in the past for web01 but now we must do it for jump. 
 
 ![image](https://user-images.githubusercontent.com/71035380/222487200-3b82af89-b581-4c87-84bf-fd0bdde3a864.png)
 
@@ -133,7 +133,7 @@ After changes:
 
 ![image](https://user-images.githubusercontent.com/71035380/222494216-4dcedd10-4b55-4349-b947-25c0ae858b9c.png)
 
-- `sudo netplan try` // MAKE SURE TO RUN THIS AFTER CHANGING NETPLAN CONF FILE
+- `sudo netplan try` // MAKE SURE TO RUN THIS AFTER CHANGING NETPLAN CONF FILE OR ELSE NO INTERNET 
 
 
 ## Jump Machine / WKS01 DHCP Config: 
