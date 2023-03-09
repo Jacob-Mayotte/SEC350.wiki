@@ -163,3 +163,41 @@ Then I navigated to wks01 and ran:
 
 I was able to ping google.com then with an automatically obtained ipv4 address. Resource: 
 https://www.linuxfordevices.com/tutorials/ubuntu/dhcp-server-on-ubuntu 
+
+## Keyless login WKS01 --> MGMT01
+Used PuTTY
+- From wks01 I tested that I could connect to mgmt01 by starting a session with: 
+- Host Name/IP: `172.16.150.10` Port: `22`
+- Loaded the session and pressed data in the categories on my left and entered the username as: `jacob`
+
+![image](https://user-images.githubusercontent.com/71035380/223895754-4787c9ca-025e-4e83-a8bd-86cc96176256.png)
+
+- Then I closed the session and opened PuTTy Key Generator
+- From the opening page I Selected RSA as the key to generate, then simply pressed: Generate. Make sure to move cursor around
+- I right clicked the desktop of wks01 and selected 'new' and 'folder' naming is: `Keys` 
+- I then returned to the Putty Key Generator and pressed save public key. I stored it in the Keys folder named as: `MyPublicKey`
+- I then returned to the Putty Key Generator and pressed save private key. I pressed yes in response to the prompt since I want this to be passwordless. I stored it in the Keys folder named as: `MyPrivateKey`
+- I opened Putty Key Generator and selected & copied all of the text under: 
+
+![image](https://user-images.githubusercontent.com/71035380/223896904-d14316b2-0010-446a-8b0e-045880bbb48d.png)
+
+- Then I opened PuTTy up again and reopened my session with mgmt01 (Host Name/IP: `172.16.150.10` Port: `22`) 
+- From jacob@mgmt01:~$ `cd /home/jacob/.ssh/` then `ls`
+- I made a authorized_keys file in the past for log01 passwordless login, so I just opened that file up. (If it was not made I would have run: `sudo mkdir ~/.ssh`, `sudo chmod 700 ~/.ssh`, `sudo vi ~/.ssh/authorized_keys`)
+- Random note to install vim as text editor: `sudo apt install vim`
+- Once inside of authorized_keys I pasted the public key I had just copied into the file then wrote and saved. 
+- `sudo chown jacob:jacob ~./ssh -R`
+- `sudo chmod 600 ~./ssh/authorized_keys`
+- `sudo service ssh restart`
+- Then I closed the session and reopened PuTTy. I loaded the `mgmt01` session from earlier, BUT DID NOT OPEN THE SESSION YET! First, open up in the category section: `ssh` Then selected `auth`
+
+- Populated the file for authentication field with the file path to `MyPrivateKey`: 
+
+![image](https://user-images.githubusercontent.com/71035380/223899447-15304d5b-4249-46ce-8df4-34e11b4b44d7.png)
+
+- Then I navigated back to session in PuTTy and pressed open. I was greeted with: 
+
+![image](https://user-images.githubusercontent.com/71035380/223899994-45d6f423-9510-4d20-89b8-d3d733c71172.png)
+
+Done!
+ 
