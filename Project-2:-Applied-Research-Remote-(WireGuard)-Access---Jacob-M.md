@@ -39,9 +39,9 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - `PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE` // removes the POSTROUTING NAT rule after the VPN connection is terminated.
 ---
 - Now time to create the client configuration file (/etc/wireguard/). Source: [ClientConfiguration](https://blog.francium.tech/wireguard-vpn-server-and-client-configuration-abe8a18e8192)
-- `vim wgclient.conf` // creates new file in /etc/wireguard/ directory (Like I said for wg0.conf, replace the  PrivateKey w/ the client priv key, and the PublicKey should be the servers public key)
+- `vim client.conf` // creates new file in /etc/wireguard/ directory (Like I said for wg0.conf, replace the  PrivateKey w/ the client priv key, and the PublicKey should be the servers public key)
 
-![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
+![image](https://user-images.githubusercontent.com/71035380/230171612-c2c64e36-90bf-4e66-b1c9-611ef69448b9.png)
 
 - NOTE ON KEYS: It is really easy to mistype when typing these keys out by hand, to work around this I started an SSH session from mgmt and jump. I copied the keys in the session and just pasted them in the appropriate place in the configuration files. 
 
