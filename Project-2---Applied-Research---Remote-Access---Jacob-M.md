@@ -21,7 +21,7 @@ Camisso, Jamon. “How to Set up WireGuard on Ubuntu 20.04.” DigitalOcean, Dig
 - _**Before continuing:**_ `sudo -i` // elevates us to root on jump, necessary for next steps
 - `wg genkey | tee /etc/wireguard/private.key | wg pubkey > /etc/wireguard/server_public_key` //  writes the private key to the file "/etc/wireguard/private.key", and writes the corresponding public key to the file "/etc/wireguard/server_public_key".
 The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went with IPv4 addressing block because our network is utilizing IPv4 strictly as of now. I will use the: 192.168.0.0 to 192.168.255.255 (192.168/16 prefix). 192.168.0.1 will be my servers IP. 
-- `sudo nano /etc/wireguard/wg0.conf` // creates a WireGuard configuration file (replace keys...) // The screenshot below was my first attempt at this but I changed it
+- `sudo nano /etc/wireguard/wg0.conf` // creates a WireGuard configuration file (replace PrivateKey with server private key, replace PublicKey with clients publickey) // The screenshot below was my first attempt at this but I changed it
 
 ![image](https://user-images.githubusercontent.com/71035380/229983863-063358b2-4153-4202-98c5-0ae1a8ce1882.png)
 
@@ -39,7 +39,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - `PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE` // removes the POSTROUTING NAT rule after the VPN connection is terminated.
 ---
 - Now time to create the client configuration file (/etc/wireguard/). Source: [ClientConfiguration](https://blog.francium.tech/wireguard-vpn-server-and-client-configuration-abe8a18e8192)
-- `vim wgclient.conf` // creates new file in /etc/wireguard/ directory (Like I said for wg0.conf, replace the keys...)
+- `vim wgclient.conf` // creates new file in /etc/wireguard/ directory (Like I said for wg0.conf, replace the  PrivateKey w/ the client priv key, and the PublicKey should be the servers public key)
 
 ![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
 
