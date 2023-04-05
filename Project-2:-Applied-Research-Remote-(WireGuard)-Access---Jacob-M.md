@@ -17,7 +17,7 @@
 - Wireguard will be hosted on Jump for this implementation, the server at least. I decided on Jump after finding this article from [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04) | MLA Citation: 
 Camisso, Jamon. “How to Set up WireGuard on Ubuntu 20.04.” DigitalOcean, DigitalOcean, 26 Aug. 2021, https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04. 
 
-- `sudo apt install wireguard` \\ done after adding rule 999 to [DMZ-to-WAN](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2---Applied-Research---Remote-Access---Jacob-M/_edit#edge01-configs)
+- `sudo apt install wireguard` \\ done after adding rule 999 to [DMZ-to-WAN](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs)
 - _**Before continuing:**_ `sudo -i` // elevates us to root on jump, necessary for next steps
 - `wg genkey | tee /etc/wireguard/private.key | wg pubkey > /etc/wireguard/server_public_key` //  writes the private key to the file "/etc/wireguard/private.key", and writes the corresponding public key to the file "/etc/wireguard/server_public_key".
 The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went with IPv4 addressing block because our network is utilizing IPv4 strictly as of now. I will use the: 192.168.0.0 to 192.168.255.255 (192.168/16 prefix). 192.168.0.1 will be my servers IP. 
@@ -43,7 +43,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
 
-- Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to [Edge01 Configs PT2](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2%3A-Applied-Research-Remote-%28WireGuard%29-Access---Jacob-M/_edit#edge01-configs-pt2-), [Edge01 Configs PT3 ](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2%3A-Applied-Research-Remote-%28WireGuard%29-Access---Jacob-M/_edit#edge01-configs-pt3-)fw-mgmt. 
+- Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to [Edge01 Configs PT2](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt2-), [Edge01 Configs PT3 ](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt3)fw-mgmt. 
 
 ---
 ## Edge01 Configs: 
