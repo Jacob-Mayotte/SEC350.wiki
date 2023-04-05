@@ -25,8 +25,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/229976750-ccb66361-ad28-4920-b5c7-a4fcc9ccc857.png)
 
-Private key line is calling on the file that the private key was written to, hence $. SaveConfig will ensure that the config applied will stay true to WireGuard
-- 
+-  
 ---
 ### Edge01 Configs: 
 
