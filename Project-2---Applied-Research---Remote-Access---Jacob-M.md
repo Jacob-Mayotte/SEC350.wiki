@@ -37,6 +37,12 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - `PostDown = iptables -t nat -D PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389` // removes the PREROUTING NAT rule after the VPN connection is terminated.
 - `PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE` //  sets up a source NAT rule that masquerades the VPN client's IP address with the VPN server's IP address (192.168.0.1) when traffic is forwarded from the VPN server to the target machine
 - `PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE` // removes the POSTROUTING NAT rule after the VPN connection is terminated.
+---
+- Now time to create the client configuration file (/etc/wireguard/). Source: [ClientConfiguration](https://blog.francium.tech/wireguard-vpn-server-and-client-configuration-abe8a18e8192)
+- `vim wgclient.conf` // creates new file in /etc/wireguard/ directory (Like I said for wg0.conf, replace the keys...)
+
+![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
+
 
 
 ---
