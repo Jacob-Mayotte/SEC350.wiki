@@ -47,7 +47,11 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 --- 
 ## Traveler Configuration (client): 
 - To transfer the client.conf file from jump to traveler, I first copied the contents of client.conf from jump. Performed  by starting an SSH session from mgmt02-->jump. I copied the contents of the wgclient.conf file on jump into a empty new file on mgmt02, then emailed it from there to myself. I opened the file on my email from traveler and downloaded wgclient.conf there. 
-- 
+- Directly from: [Wireguard Windows Install](https://www.wireguard.com/install/) I pressed, 'Download Windows Installer' once finished, I pressed 'import Tunnel(s) From File' --> Pressed the wgclient.conf file, then the tunnel appeared: 
+
+![image](https://user-images.githubusercontent.com/71035380/230009422-74f55329-103f-483b-af72-d5951fb79c76.png)
+
+- I pressed activate which resulted in the above^
 
 ---
 ## Edge01 Configs: 
