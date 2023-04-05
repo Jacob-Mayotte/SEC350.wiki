@@ -54,7 +54,4 @@ set firewall name DMZ-to-WAN rule 999 action accept // accept external traffic
 set firewall name DMZ-to-WAN rule 999 source address 172.16.50.4 // specifies the jump address for rule
 ```
 ![image](https://user-images.githubusercontent.com/71035380/229973189-776c2153-e939-4b1f-9f44-9cc7b8314028.png)
-
-
-Disclaimer: This is where I made my first, "mistake." I decided to host the WireGuard server on Jump, in my brain this approach made the most sense. After hitting a roadblock though when it came to calling on the keys in the configuration file, I became a tiny bit worried. I explored the alternative, deploying the WireGuard server on the edge01-fw. 
-
+---
