@@ -51,7 +51,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - To transfer the client.conf file from jump to traveler, I first copied the contents of client.conf from jump. Performed  by starting an SSH session from mgmt02-->jump. I copied the contents of the wgclient.conf file on jump into a empty new file on mgmt02, then emailed it from there to myself. I opened the file on my email from traveler and downloaded wgclient.conf there. 
 - Directly from: [Wireguard Windows Install](https://www.wireguard.com/install/) I pressed, 'Download Windows Installer' once finished, I pressed 'import Tunnel(s) From File' --> Pressed the wgclient.conf file, then the tunnel appeared: 
 
-![image](https://user-images.githubusercontent.com/71035380/230009422-74f55329-103f-483b-af72-d5951fb79c76.png)
+![image](https://user-images.githubusercontent.com/71035380/230192358-1334f99f-9ca3-48bb-a724-5bcc8ed7c4f5.png)
 
 - I pressed activate which resulted in the above^
 - Now this is where things went south for me (Screenshot of WireGuard Logs): 
@@ -69,6 +69,10 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - I configured the following rule [Edge01 Configs PT4](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt4): 
 
 ![image](https://user-images.githubusercontent.com/71035380/230142361-4f5d2609-5cc9-4f18-8d7f-02967e838a52.png)
+
+- Even after doing these troubleshooting steps I could not solve the issue. I have reviewed fw rules, ensured service was running, quarruple checked the keys. A bit stumped here: 
+
+![image](https://user-images.githubusercontent.com/71035380/230193007-f0bd5e3a-1837-45e0-bea1-6c689cd61320.png)
 
 ---
 ## Edge01 Configs: 
