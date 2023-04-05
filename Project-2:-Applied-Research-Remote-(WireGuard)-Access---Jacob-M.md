@@ -43,6 +43,8 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
 
+- NOTE ON KEYS: It is really easy to mistype when typing these keys out by hand, to work around this I started an SSH session from mgmt and jump. I copied the keys in the session and just pasted them in the appropriate place in the configuration files. 
+
 - Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to [Edge01 Configs PT2](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt2-), [Edge01 Configs PT3 ](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt3) and [FW-MGMT](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#fw-mgmt-additions). After changes are applied always remember to, `commit` & `save`
 --- 
 ## Traveler Configuration (client): 
@@ -52,6 +54,19 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 ![image](https://user-images.githubusercontent.com/71035380/230009422-74f55329-103f-483b-af72-d5951fb79c76.png)
 
 - I pressed activate which resulted in the above^
+- Now this is where things went south for me (Screenshot of WireGuard Logs): 
+
+![image](https://user-images.githubusercontent.com/71035380/230139299-3f88f49c-0e8d-4124-98df-7a3e45c7a1b1.png)
+
+- I ensured that my keys were correct as that is easily the most probable configuration to be mistyped. They were actually okay, so I began to investigate my firewall sense the handshake is failing. I looked back at the error I was receiving from Windows: 
+
+![image](https://user-images.githubusercontent.com/71035380/230139717-e6b68161-b03b-49ad-b5aa-268be1354711.png)
+
+- Now I know that RDP is enabled on mgmt02, the PC is on, which leaves the only other place to troubleshoot: the firewall. I went and looked at the Network address translations rules that we have configured onto our environment, because I know that the WireGuard port is 51820, after looking at the following screenshot it became clear that I was missing a rule for the recent WireGuard implementation. 
+
+![image](https://user-images.githubusercontent.com/71035380/230140498-1d52ed31-2cb9-4ec9-919e-fce883764cd5.png)
+
+- I configured the following
 
 ---
 ## Edge01 Configs: 
@@ -86,6 +101,18 @@ set firewall name WAN-to-DMZ rule 30 destination port '51820' // sets the destin
 set firewall name WAN-to-DMZ rule 30 protocol 'udp' // sets the protocol for the firewall rule to UDP
 ```
 ![image](https://user-images.githubusercontent.com/71035380/230000138-e00974f0-4929-4c5d-8328-095d45679973.png)
+---
+### Edge01 Configs PT4: 
+- After looking at other firewall rules, I was able to create a firewall rule that  configures port forwarding for the Wireguard port (UDP 51820) on the jump server. It tells the firewall to forward any incoming traffic on port 51820 from the WAN interface (eth0) to the IP address of the jump server (172.16.50.4) on the same port.
+```
+set nat destination rule 30 destination port 51820 //  sets the destination port of the NAT rule to 51820
+set nat destination rule 30 inbound-interface eth0 // sets the inbound interface of the NAT rule to eth0
+set nat destination rule 30 protocol udp // sets the protocol of the NAT rule to UDP
+set nat destination rule 30 translation address 172.16.50.4 //  sets the destination IP address of the translated traffic to 172.16.50.4
+set nat destination rule 30 translation port 51820 // sets the destination port of the translated traffic to 51820
+set nat destination rule 30 description 'WG-->Jump'// set description of rule so we know what is goin on!
+```
+![image](https://user-images.githubusercontent.com/71035380/230142133-bc14fd48-7fa9-4e13-8e90-53335f50c7a8.png)
 ---
 ## FW-MGMT Additions: 
 - After looking at rule 15, my ssh rule, the following rule was added to the LAN-to-MGMT FW to allow RDP traffic from Jump to the MGMT segment: 
