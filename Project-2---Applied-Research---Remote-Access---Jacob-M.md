@@ -13,7 +13,30 @@
 
 2. RDP was enabled for mgmt02. 
 
-### WireGuard Install: 
+### WireGuard Install on Jump: 
+- Wireguard will be hosted on Jump for this implementation, the server at least. I decided on Jump after finding this article from [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04) | MLA Citation: 
+Camisso, Jamon. “How to Set up WireGuard on Ubuntu 20.04.” DigitalOcean, DigitalOcean, 26 Aug. 2021, https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04. 
+
+- `sudo apt install wireguard` \\ done after adding rule 999 to [DMZ-to-WAN](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2---Applied-Research---Remote-Access---Jacob-M/_edit#edge01-configs)
+- _**Before continuing:**_ `sudo -i` // elevates us to root on jump, necessary for next steps
+- `wg genkey | tee /etc/wireguard/private.key | wg pubkey > /etc/wireguard/server_public_key` //  writes the private key to the file "/etc/wireguard/private.key", and writes the corresponding public key to the file "/etc/wireguard/server_public_key".
+The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went with IPv4 addressing block because our network is utilizing IPv4 strictly as of now. I will use the: 192.168.0.0 to 192.168.255.255 (192.168/16 prefix). 192.168.0.1 will be my servers IP. 
+- `sudo nano /etc/wireguard/wg0.conf` // creates a wireguard configuration file 
+
+![image](https://user-images.githubusercontent.com/71035380/229976750-ccb66361-ad28-4920-b5c7-a4fcc9ccc857.png)
+
+Private key line is calling on the file that the private key was written to, hence $. SaveConfig will ensure that the config applied will stay true to WireGuard
+- 
+---
+### Edge01 Configs: 
+
+- The following rule was added to the DMZ-to-WAN FW to enable jump internet connectivity, so we can install wireguard: 
+```
+set firewall name DMZ-to-WAN rule 999 action accept // accept external traffic
+set firewall name DMZ-to-WAN rule 999 source address 172.16.50.4 // specifies the jump address for rule
+```
+![image](https://user-images.githubusercontent.com/71035380/229973189-776c2153-e939-4b1f-9f44-9cc7b8314028.png)
+
 
 Disclaimer: This is where I made my first, "mistake." I decided to host the WireGuard server on Jump, in my brain this approach made the most sense. After hitting a roadblock though when it came to calling on the keys in the configuration file, I became a tiny bit worried. I explored the alternative, deploying the WireGuard server on the edge01-fw. 
 
