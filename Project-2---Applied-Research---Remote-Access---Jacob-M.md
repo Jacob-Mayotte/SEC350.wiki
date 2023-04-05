@@ -21,11 +21,17 @@ Camisso, Jamon. “How to Set up WireGuard on Ubuntu 20.04.” DigitalOcean, Dig
 - _**Before continuing:**_ `sudo -i` // elevates us to root on jump, necessary for next steps
 - `wg genkey | tee /etc/wireguard/private.key | wg pubkey > /etc/wireguard/server_public_key` //  writes the private key to the file "/etc/wireguard/private.key", and writes the corresponding public key to the file "/etc/wireguard/server_public_key".
 The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went with IPv4 addressing block because our network is utilizing IPv4 strictly as of now. I will use the: 192.168.0.0 to 192.168.255.255 (192.168/16 prefix). 192.168.0.1 will be my servers IP. 
-- `sudo nano /etc/wireguard/wg0.conf` // creates a wireguard configuration file 
+- `sudo nano /etc/wireguard/wg0.conf` // creates a WireGuard configuration file (replace keys...) // The screenshot below was my first attempt at this but I changed it
 
 ![image](https://user-images.githubusercontent.com/71035380/229983863-063358b2-4153-4202-98c5-0ae1a8ce1882.png)
 
 - Source: [Config File](https://blog.francium.tech/wireguard-vpn-server-and-client-configuration-abe8a18e8192) [Config File Src #2](https://www.procustodibus.com/blog/2021/01/wireguard-endpoints-and-ip-addresses/)
+
+- After reviewing the [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04#step-5-configuring-the-wireguard-server-s-firewall) source I realized that the PreUp, and PostDown must be included in this confgiuration file (Changes highlighted): 
+
+![image](https://user-images.githubusercontent.com/71035380/229985900-44b136d3-416e-422c-ab5b-66bb37f9e066.png)
+
+ 
 ---
 ### Edge01 Configs: 
 
