@@ -66,7 +66,9 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/230140498-1d52ed31-2cb9-4ec9-919e-fce883764cd5.png)
 
-- I configured the following
+- I configured the following rule [Edge01 Configs PT4](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt4): 
+
+![image](https://user-images.githubusercontent.com/71035380/230142361-4f5d2609-5cc9-4f18-8d7f-02967e838a52.png)
 
 ---
 ## Edge01 Configs: 
