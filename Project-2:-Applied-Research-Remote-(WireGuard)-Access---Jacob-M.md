@@ -78,3 +78,16 @@ set firewall name WAN-to-DMZ rule 30 destination port '51820' // sets the destin
 set firewall name WAN-to-DMZ rule 30 protocol 'udp' // sets the protocol for the firewall rule to UDP
 ```
 ![image](https://user-images.githubusercontent.com/71035380/230000138-e00974f0-4929-4c5d-8328-095d45679973.png)
+---
+## FW-MGMT Additions: 
+- After looking at rule 15, my ssh rule, the following rule was added to the LAN-to-MGMT FW to allow RDP traffic from Jump to the MGMT segment: 
+```
+set firewall name LAN-to-MGMT rule 40 action accept 
+set firewall name LAN-to-MGMT rule 40 description 'LAN RDP-->mgmt02' 
+set firewall name LAN-to-MGMT rule 40 destination address '172.16.200.11' // mgmt02 system is dest. 
+set firewall name LAN-to-MGMT rule 40 destination port '3389' // protocol used for RDP traffic 
+set firewall name LAN-to-MGMT rule 40 protocol 'tcp'
+set firewall name LAN-to-MGMT rule 40 source address '172.16.50.4' // wireguard server on DMZ
+```
+![image](https://user-images.githubusercontent.com/71035380/230005275-b2a39eff-ff6f-4638-a449-8c4c2a72498b.png)
+---
