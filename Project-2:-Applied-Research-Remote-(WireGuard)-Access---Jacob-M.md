@@ -46,7 +46,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 - Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to [Edge01 Configs PT2](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt2-), [Edge01 Configs PT3 ](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#edge01-configs-pt3) and [FW-MGMT](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2:-Applied-Research-Remote-(WireGuard)-Access---Jacob-M#fw-mgmt-additions). After changes are applied always remember to, `commit` & `save`
 --- 
 ## Traveler Configuration (client): 
-- To transfer the client.conf file from jump to traveler, I first copied the contents of client.conf from jump. Performed  by starting an SSH session from mgmt02-->jump. I copied the contents of the wgclient.conf file on jump into a empty new file on mgmt02. **START HERE**
+- To transfer the client.conf file from jump to traveler, I first copied the contents of client.conf from jump. Performed  by starting an SSH session from mgmt02-->jump. I copied the contents of the wgclient.conf file on jump into a empty new file on mgmt02, then emailed it from there to myself. I opened the file on my email from traveler and downloaded wgclient.conf there. 
 - 
 
 ---
