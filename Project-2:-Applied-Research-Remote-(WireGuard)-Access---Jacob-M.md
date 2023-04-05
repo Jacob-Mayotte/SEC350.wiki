@@ -56,7 +56,7 @@ set firewall name DMZ-to-WAN rule 999 source address 172.16.50.4 // specifies th
 ![image](https://user-images.githubusercontent.com/71035380/229973189-776c2153-e939-4b1f-9f44-9cc7b8314028.png)
 ---
 
-## Edge01 Configs PT2 : 
+### Edge01 Configs PT2 : 
 - The following command that I created allows for RDP traffic from Jump --> mgmt02 on port 3389, which is where RDP traffic is sent.
 ```
 set firewall name DMZ-to-LAN rule 20 action 'accept' // packets that match this rule will be allowed to pass through the firewall
@@ -68,7 +68,7 @@ set firewall name DMZ-to-LAN rule 20 source address '172.16.50.4' // sets source
 ```
 ![image](https://user-images.githubusercontent.com/71035380/229996850-5fe1e18d-f7a8-4e33-97e1-c3525197d2ec.png)
 ---
-## Edge01 Configs PT3: 
+### Edge01 Configs PT3: 
 - After looking at other firewall rules, I was able to create a firewall rule that will allow for UDP traffic from the WAN to JUMP on port 51820 (where WireGuard is running).
 ```
 set firewall name WAN-to-DMZ rule 30 action 'accept' // packets that match this rule will be allowed to pass through the firewall
