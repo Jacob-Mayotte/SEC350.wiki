@@ -2,18 +2,18 @@
 
 ![image](https://user-images.githubusercontent.com/71035380/229892710-318e821b-8e8d-436e-89a2-6cda3989920b.png)
 ---
-## Build Docs :
+# Build Docs :
 
 ### Solution Research/Deployed: WireGuard
 ---
-### MGMT02: 
+## MGMT02: 
 1. I began by ensuring RDP was enabled on the system: 
 `Opened Control Panel --> System & Security --> System --> On left hand blade, press, 'Remote Settings'`: 
 ![image](https://user-images.githubusercontent.com/71035380/229897035-b9a96214-fe28-4e2b-bc45-c98650cd90c4.png)
 
 2. RDP was enabled for mgmt02. 
 
-### WireGuard Install on Jump: 
+## WireGuard Server Install on Jump: 
 - Wireguard will be hosted on Jump for this implementation, the server at least. I decided on Jump after finding this article from [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04) | MLA Citation: 
 Camisso, Jamon. “How to Set up WireGuard on Ubuntu 20.04.” DigitalOcean, DigitalOcean, 26 Aug. 2021, https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04. 
 
@@ -43,15 +43,38 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
 
-
+- Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to edge01 and fw-mgmt. 
 
 ---
-### Edge01 Configs: 
+## Edge01 Configs: 
 
-- The following rule was added to the DMZ-to-WAN FW to enable jump internet connectivity, so we can install wireguard: 
+- The following rule was added to the DMZ-to-WAN FW to open jump's address to external internet connectivity, so we can install wireguard: 
 ```
 set firewall name DMZ-to-WAN rule 999 action accept // accept external traffic
 set firewall name DMZ-to-WAN rule 999 source address 172.16.50.4 // specifies the jump address for rule
 ```
 ![image](https://user-images.githubusercontent.com/71035380/229973189-776c2153-e939-4b1f-9f44-9cc7b8314028.png)
 ---
+
+## Edge01 Configs PT2 : 
+- The following command that I created allows for RDP traffic from Jump --> mgmt02 on port 3389, which is where RDP traffic is sent.
+```
+set firewall name DMZ-to-LAN rule 20 action 'accept' // packets that match this rule will be allowed to pass through the firewall
+set firewall name DMZ-to-LAN rule 20 description 'Jump RDP-->mgmt02' // description of rule
+set firewall name DMZ-to-LAN rule 20 destination address '172.16.200.11' //  sets the destination IP address for the firewall rule to 172.16.200.11 
+set firewall name DMZ-to-LAN rule 20 destination port '3389' //  sets the destination port for the firewall rule to 3389 (port for RDP traf.)
+set firewall name DMZ-to-LAN rule 20 protocol 'tcp' //  sets the protocol for the firewall rule to TCP (protocol for RDP traf.)
+set firewall name DMZ-to-LAN rule 20 source address '172.16.50.4' // sets source IP address to 172.16.50.4 
+```
+![image](https://user-images.githubusercontent.com/71035380/229996850-5fe1e18d-f7a8-4e33-97e1-c3525197d2ec.png)
+---
+## Edge01 Configs PT3 (NOTDONE): 
+- After looking at other firewall rules, I was able to create a firewall rule that will allow for UDP traffic from the WAN to JUMP on port 51820 (where WireGuard is running).
+```
+set firewall name WAN-to-DMZ rule 30 action 'accept' // packets that match this rule will be allowed to pass through the firewall
+set firewall name WAN-to-DMZ rule 30 description "Allow for WG from WAN to Jump VM"
+set firewall name WAN-to-DMZ rule 30 destination address 172.16.50.4 // sets the destination IP address for the firewall rule to 172.16.50.4
+set firewall name WAN-to-DMZ rule 30 destination port '51820' // sets the destination port for the firewall rule to 51820 (default port used by WireGuard for UDP traffic)
+set firewall name WAN-to-DMZ rule 30 protocol 'udp' // sets the protocol for the firewall rule to UDP
+```
+![image](https://user-images.githubusercontent.com/71035380/230000138-e00974f0-4929-4c5d-8328-095d45679973.png)
