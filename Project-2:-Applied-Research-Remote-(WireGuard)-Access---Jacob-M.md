@@ -43,7 +43,7 @@ The next step in the guide asks me to decide between PIv4 or IPv6 peers. I went 
 
 ![image](https://user-images.githubusercontent.com/71035380/229989144-510020c3-161c-435e-8ef4-e89ef575e3cb.png)
 
-- Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to edge01 and fw-mgmt. 
+- Now we must send this client configuration file to traveler (our remote client). Before doing this though we must account for the services added to our network by adding rules to [Edge01 Configs PT2](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2%3A-Applied-Research-Remote-%28WireGuard%29-Access---Jacob-M/_edit#edge01-configs-pt2-), [Edge01 Configs PT3 ](https://github.com/Jacob-Mayotte/SEC350/wiki/Project-2%3A-Applied-Research-Remote-%28WireGuard%29-Access---Jacob-M/_edit#edge01-configs-pt3-)fw-mgmt. 
 
 ---
 ## Edge01 Configs: 
@@ -68,7 +68,7 @@ set firewall name DMZ-to-LAN rule 20 source address '172.16.50.4' // sets source
 ```
 ![image](https://user-images.githubusercontent.com/71035380/229996850-5fe1e18d-f7a8-4e33-97e1-c3525197d2ec.png)
 ---
-## Edge01 Configs PT3 (NOTDONE): 
+## Edge01 Configs PT3: 
 - After looking at other firewall rules, I was able to create a firewall rule that will allow for UDP traffic from the WAN to JUMP on port 51820 (where WireGuard is running).
 ```
 set firewall name WAN-to-DMZ rule 30 action 'accept' // packets that match this rule will be allowed to pass through the firewall
