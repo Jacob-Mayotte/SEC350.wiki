@@ -1,9 +1,9 @@
-# Team: Jacob & Cole
+### Team: Jacob & Cole
 
-# Threat Actor: 
+## Threat Actor: 
 
-# Actor Activity: 
+## Actor Activity: 
 
-# Detection Tools: 
+## Detection Tools: 
 
-# Configurations: 
+## Configurations: 
