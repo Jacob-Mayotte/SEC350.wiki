@@ -25,11 +25,35 @@ On March 15th, 2023, Black Basta successfully executed their Ransomware on _Yell
 This recent incident is a perfect example of Black Basta and how the function as cybercriminals. The group uses a double extortion attack, combining ransomware and data exfiltration to pressure victims into paying ransom, or to sell on dark web marketplaces. They tend to target construction and manufacturing industries, but also has been observed targeting critical infrastructure including public and private health care. The cyber attackers are using sophisticated tactics, techniques, and procedures, and elevate tools like QakBot (A.k.a QBot) & Cobalt Strike to conduct their cybercrime.
 
 ### Threat Actor TTPs
+Black Basta operators are believed to be distinguished cyber criminals because of the sophistication of the tactics, techniques, and procedures they leverage in their ransomware as a service attacks. The ransomware utilized by Black Basta is coded in C++ and can affect both Windows and Linux operating systems. The attack typically commences with a phishing email and may involve a delay of 2-3 days before progressing further. In some instances, there may be a prolonged period of dormancy following the initial QBot (Qakbot) infection. Once activated, the ransomware encrypts user data using ChaCha20 and RSA-4096 encryption algorithms. It accelerates the encryption process by encrypting data in 64-byte segments and interspersing 128-byte unencrypted segments in between them. The intention is to encrypt as much data as possible before triggering any defense mechanisms. According to [Palo Alto Unit42](https://www.citationmachine.net/bibliographies/f285f375-3c38-4525-9d24-c6df117bc72c), Black Basta has been known to use QBot (Qakbot) as the initial attack vector, followed by lateral movement through compromised networks (Elsad).
+
+![image](https://user-images.githubusercontent.com/71035380/235764093-a4e46e44-0863-4e23-a3a8-7224b6fab2dd.png)
+
+- (Screenshot above is from [Palo Alto Unit42](https://www.citationmachine.net/bibliographies/f285f375-3c38-4525-9d24-c6df117bc72c), visualizing Black Bastas' Attack lifecycle)
+
+Summary: 
+- Originates from a spear phishing email with malicious files
+- Uses the SoftPerfect network scanner, netscan.exe
+- Ransomware written in C++ that targets both Linux and Windows operating systems
+- Encrypts data using ChaCha20 and RSA-4096 encryption
+- Encrypts data in chunks, leaving some data unencrypted to speed up process
+- Uses QBot (Qakbot) as initial point of entry, moves laterally from there
+- QBot (Qakbot) is a Windows malware strain that is used as a malware dropped, Black Basta uses it for both initial access and spreading laterally
+- Custom desktop background (shown below) is used to direct victims to a readme.txt file (also shown below)
+- Numerous tools and remote access methods used, QBot (Qakbot), SystemBC, Mimikatz, CobaltStrike, and Rclone
+- Attack vector TTPs include insecure/vulnerable RDP configurations, phishing campaigns, web injections, malicious downloads, and repackaged/infected -installers
+- Files are encrypted with the “.basta” extension
+- Uses a custom tool to show a fake Windows Security GUI that shows “healthy” system status even after Windows Defender has been disabled by the malware
+
+Since Cole and I are aspiring cybersecurity professionals at Champlain College, we knew that imitating Black Bastas' ransomware attacks would not be possible. We looked at Black Basta's TTP's and constructed IoC's similar to the threat groups known IoC's. We used the following TTP's that were able to be mapped the the same MiTRE Technique that Black Basta's TTP's were mapped to: 
+
 
 ### Detection Techniques
 ### Build Documentation
 ### Sources
 - Alvieri, Dominic. “Black Basta Posts Yellow Pages Canada. Pic.twitter.com/rd0knboagr.” Twitter, Twitter, 22 Apr. 2023, https://twitter.com/AlvieriD/status/1649592743683842048. 
+
+- Elsad, Amer. “Threat Assessment: Black Basta Ransomware.” Unit 42, 29 Aug. 2022, https://unit42.paloaltonetworks.com/threat-assessment-black-basta-ransomware/. 
 
 - HC3. “202303151200 Black Basta Threat Profile Tlpclear - Hhs.gov.” Https://Www.hhs.gov/about/Agencies/Asa/Ocio/hc3/Index.html, 15 Mar. 2023, https://www.hhs.gov/sites/default/files/black-basta-threat-profile.pdf. 
 
