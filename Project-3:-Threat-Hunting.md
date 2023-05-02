@@ -47,12 +47,12 @@ Black Basta operators are believed to be distinguished cyber criminals because o
 
 Cole and I looked at Black Basta's TTP's and constructed IoC's similar to the threat groups known IoC's. We used the following TTP's that were able to be mapped the the same MiTRE Technique's that Black Basta's TTP's were mapped to (Using [Palo Alto Unit42](https://www.citationmachine.net/bibliographies/f285f375-3c38-4525-9d24-c6df117bc72c)): 
 
-TA0002 Execution: 
-- **T1059.001. Command and Scripting Interpreter: PowerShell** | Black Basta has encoded PowerShell scripts to download additional scripts.
+- TA0002 Execution: 
+**T1059.001. Command and Scripting Interpreter: PowerShell** | Black Basta has encoded PowerShell scripts to download additional scripts.
 
-TA0003 Persistence: 
-- **T1136. Create Account** | Black Basta threat actors created accounts with names such as `temp`, `r`, or `admin`
-- **T1098. Account Manipulation** | Added newly created accounts to the administrators group to maintain elevated access
+- TA0003 Persistence: 
+**T1136. Create Account** | Black Basta threat actors created accounts with names such as `temp`, `r`, or `admin`
+**T1098. Account Manipulation** | Added newly created accounts to the administrators group to maintain elevated access
 
 The TTP's above were mimicked by Cole and I through a PowerShell script: 
 
@@ -65,17 +65,18 @@ $LocalUser = New-LocalUser -Name $Username -Password $Password -Description "Tem
 Add-LocalGroupMember -Group "Administrators" -Member $Username 
 ```
 
-TA0006 Credential Access:
-- **T1555. Credentials from Password Stores | Black Basta uses Mimikatz to dump passwords.
+- TA0006 Credential Access:
+**T1555. Credentials from Password Stores | Black Basta uses Mimikatz to dump passwords.
 
 Cole and I downloaded the Mimikatz executable and ran it with PowerShell. 
 
-TA0007 Discovery
-- **T1087.002. Account Discovery: Domain Account** | Uses commands such as `net user /domain` and `net group /domain` 
+- TA0007 Discovery
+**T1087.002. Account Discovery: Domain Account** | Uses commands such as `net user /domain` and `net group /domain` 
 
 Cole and I run this in our simulation in a PowerShell session
 
-- **T1490. Inhibit System Recovery** | Black Basta deletes Volume Shadow Copies using vssadmin.
+- TA0040 Impact: 
+**T1490. Inhibit System Recovery** | Black Basta deletes Volume Shadow Copies using vssadmin.
 
 We ran `vssadmin` in PowerShell
 
