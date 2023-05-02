@@ -66,7 +66,7 @@ Add-LocalGroupMember -Group "Administrators" -Member $Username
 ```
 
 - TA0006 Credential Access:
-**T1555. Credentials from Password Stores | Black Basta uses Mimikatz to dump passwords.
+**T1555. Credentials from Password Stores** | Black Basta uses Mimikatz to dump passwords.
 
 Cole and I downloaded the Mimikatz executable and ran it with PowerShell. 
 
