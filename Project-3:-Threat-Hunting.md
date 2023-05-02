@@ -31,7 +31,7 @@ Black Basta operators are believed to be distinguished cyber criminals because o
 
 - (Screenshot above is from [Palo Alto Unit42](https://www.citationmachine.net/bibliographies/f285f375-3c38-4525-9d24-c6df117bc72c), visualizing Black Bastas' Attack lifecycle)
 
-Summary: 
+#### Summary: 
 - Originates from a spear phishing email with malicious files
 - Uses the SoftPerfect network scanner, netscan.exe
 - Ransomware written in C++ that targets both Linux and Windows operating systems
@@ -45,9 +45,12 @@ Summary:
 - Files are encrypted with the “.basta” extension
 - Uses a custom tool to show a fake Windows Security GUI that shows “healthy” system status even after Windows Defender has been disabled by the malware
 
-Since Cole and I are aspiring cybersecurity professionals at Champlain College, we knew that imitating Black Bastas' ransomware attacks would not be possible. We looked at Black Basta's TTP's and constructed IoC's similar to the threat groups known IoC's. We used the following TTP's that were able to be mapped the the same MiTRE Technique that Black Basta's TTP's were mapped to: 
+Cole and I looked at Black Basta's TTP's and constructed IoC's similar to the threat groups known IoC's. We used the following TTP's that were able to be mapped the the same MiTRE Technique's that Black Basta's TTP's were mapped to (Using [Palo Alto Unit42](https://www.citationmachine.net/bibliographies/f285f375-3c38-4525-9d24-c6df117bc72c)): 
 
+#### TA0002 Execution: 
+- **T1059.001. Command and Scripting Interpreter: PowerShell** - Black Basta has encoded PowerShell scripts to download additional scripts.
 
+#### 
 ### Detection Techniques
 ### Build Documentation
 ### Sources
